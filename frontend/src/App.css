@@ -1,0 +1,394 @@
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f3f6fc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =====================================
+   MAIN APPLICATION
+===================================== */
+
+.app-layout {
+  min-height: 100vh;
+  background: #f4f7fc;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* =====================================
+   MAIN NAVBAR
+===================================== */
+
+.app-navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e7f0;
+  box-shadow: 0 2px 10px rgba(30, 60, 100, 0.06);
+
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto minmax(260px, 1fr);
+  align-items: center;
+  column-gap: 30px;
+}
+
+
+/* =====================================
+   BRAND NAME
+===================================== */
+
+.nav-brand {
+  color: #173b70;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  position: relative;
+  color: #52647c;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 28px 0;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #2166cc;
+}
+
+.nav-links a.active {
+  color: #2166cc;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #2166cc;
+  border-radius: 3px;
+}
+
+
+/* =====================================
+   USER INFORMATION
+===================================== */
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.nav-user span {
+  color: #26364b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* =====================================
+   LOGOUT BUTTON
+===================================== */
+
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}
+
+
+/* =====================================
+   EXISTING MAIN CONTAINER
+===================================== */
+
+.max-w-4xl {
+  max-width: 760px !important;
+  width: 92%;
+  margin: 55px auto !important;
+  padding: 40px !important;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(30, 64, 175, 0.09);
+}
+
+
+/* =====================================
+   MAIN HEADING
+===================================== */
+
+.text-2xl {
+  font-size: 30px;
+  font-weight: 750;
+  color: #173b75;
+  text-align: center;
+  margin-bottom: 32px !important;
+}
+
+
+/* =====================================
+   FORM LAYOUT
+===================================== */
+
+.space-y-4 > div {
+  margin-bottom: 20px;
+}
+
+.block {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 15px !important;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+h2 {
+  color: #173b75;
+  font-size: 19px;
+  margin: 26px 0 18px;
+}
+
+
+/* =====================================
+   GENERATE BUTTON
+===================================== */
+
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 14px 20px !important;
+  margin-top: 25px;
+  border: none;
+  border-radius: 9px !important;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+button[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+/* =====================================
+   ERROR AND GENERATED PAPER
+===================================== */
+
+.text-red-600 {
+  color: #dc2626;
+  margin-top: 15px;
+}
+
+pre {
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.7;
+  font-size: 14px;
+  border: 1px solid #e2e8f0;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1100px) {
+  .app-navbar {
+    padding: 0 22px;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 18px;
+  }
+
+  .nav-brand {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .nav-user {
+    gap: 10px;
+  }
+
+  .nav-user span {
+    font-size: 13px;
+  }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 760px) {
+  .app-navbar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .nav-brand {
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .nav-links a {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+
+  .nav-links a.active::after {
+    bottom: 0;
+  }
+
+  .nav-user {
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+  }
+}
+
+
+/* =====================================
+   SMALL MOBILE DEVICES
+===================================== */
+
+@media (max-width: 480px) {
+  .nav-brand {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-user span {
+    font-size: 12px;
+  }
+
+  .logout-button {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .max-w-4xl {
+    width: 94%;
+    margin: 25px auto !important;
+    padding: 22px !important;
+  }
+
+  .text-2xl {
+    font-size: 24px;
+  }
+}
